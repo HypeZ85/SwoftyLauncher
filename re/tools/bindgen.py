@@ -36,7 +36,7 @@ ROOT = kb.ROOT
 BUILDS = os.path.join(kb.DB, 'builds')
 BUILD_KEYS = ('exe', 'sha256', 'size', 'pe_timestamp', 'image_base', 'distribution', 'packed')
 KB_BUILD_KEYS = ('exe', 'sha256', 'size', 'pe_timestamp', 'image_base')
-OVERLAY_KEYS = {'schema', 'build', 'note', 'sections', 'overrides', 'hints', 'unresolvable'}
+OVERLAY_KEYS = {'schema', 'build', 'note', 'sections', 'overrides', 'hints', 'unresolvable', 'extra_sites'}
 OVERRIDE_KEYS = {'pattern', 'note', 'anchor', 'resolve', 'expect', 'section'}
 HINT_KEYS = {'match', 'func_rva'}
 HEX_RE = re.compile(r'^0x[0-9a-fA-F]+$')
@@ -569,6 +569,36 @@ def overlay_errors(name, doc, kb_build):
             errs.append(f'unresolvable.{i} needs a reason')
         if i in tables['overrides'] or i in tables['hints']:
             errs.append(f'{i} is unresolvable and also has an override or a hint')
+    extra = doc.get('extra_sites', [])
+    if not isinstance(extra, list):
+        errs.append('extra_sites must be an array')
+        return errs
+    names = set()
+    required = {'id', 'section', 'pattern', 'anchor', 'expect', 'evidence'}
+    for row in extra:
+        if not isinstance(row, dict) or not required <= row.keys() or row.keys() - (required | {'match'}):
+            errs.append('extra_sites entries need id, section, pattern, anchor, expect and evidence')
+            continue
+        name = row['id']
+        if not isinstance(name, str) or not re.fullmatch(r'site_[A-Za-z0-9_]+', name):
+            errs.append('extra_sites id must be a site identifier')
+            continue
+        if name in names:
+            errs.append(f'extra_sites duplicate id {name}')
+        names.add(name)
+        for key in ('section', 'pattern', 'expect', 'evidence'):
+            if not isinstance(row[key], str) or not row[key].strip():
+                errs.append(f'extra_sites {name}.{key} must be a nonempty string')
+        if not str(row['section']).startswith('.'):
+            errs.append(f'extra_sites {name}.section must start with a dot')
+        for key in ('pattern', 'expect'):
+            if isinstance(row[key], str):
+                errs += [f'extra_sites {name}.{key} {e}' for e in
+                         pattern_errors(row[key], wildcards=key == 'pattern')]
+        if type(row['anchor']) is not int or row['anchor'] < 0:
+            errs.append(f'extra_sites {name}.anchor must be a nonnegative integer')
+        if 'match' in row and not HEX_RE.fullmatch(str(row['match'])):
+            errs.append(f'extra_sites {name}.match must be a hex RVA')
     return errs
 
 
@@ -638,6 +668,13 @@ def build_set(overlay, bindings, is_kb, dropped=()):
             e['status'] = 'unresolvable'
             e['reason'] = unres[src]
         out.append(e)
+    ids = {entry['id'] for entry in out} | {entry['id'] for entry in dropped}
+    for site in overlay.get('extra_sites', []):
+        if site['id'] in ids:
+            raise SystemExit(f"bindgen: extra site {site['id']} already exists")
+        ids.add(site['id'])
+        out.append({**site, 'kind': 'site', 'status': 'experimental', 'level': 'L1',
+                    'build': b['sha256'], 'resolve': {'kind': 'addr'}})
     doc = {'schema': 1, 'generator': 're/tools/bindgen.py', 'build': {k: b[k] for k in BUILD_KEYS}}
     if sections:
         # core's read_section_map sends core and addon scans of a KB section name to this build's section

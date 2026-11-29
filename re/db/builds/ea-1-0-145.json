@@ -12613,5 +12613,79 @@
   "Ne_CloudUploader_Upload": "Steam cloud upload: no function in the EA 1.0.145 image matches it (best body score 0.17 within the order-preserved window)",
   "Ne_NetTransportCommon_SetLocalConnectivity": "the EA 1.0.145 function that uses the same strings is a different implementation (body score 0.31)",
   "Ne_SaveError_Win32FmtSSU": "two near-identical functions in the EA 1.0.145 image match it (body scores 0.973 and 0.970) and its callers do not map across builds"
- }
+ },
+  "extra_sites": [
+    {
+      "id": "site_Local_EgoAudio_InitialEngine",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 8E C0 05 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 48 8D 3D 62 F3 78 05 4C 8D 44 24 60",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01 48 8D 3D 62 F3 78 05 4C 8D 44 24 60",
+      "match": "0x9fa2cb"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialExhaust",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 8E 90 09 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "match": "0x9fa2f1"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialCabin",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 8E 60 0D 00 00 48 85 C9 74 1C 8B 86 58 10 00 00 89 44 24 60 48 8B 01 48 8D 15 18 F3 78 05 4C 8D 44 24 60",
+      "anchor": 18,
+      "expect": "89 44 24 60 48 8B 01 48 8D 15 18 F3 78 05 4C 8D 44 24 60",
+      "match": "0x9fa310"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialGearbox",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 4E 50 8B 86 58 10 00 00 89 44 24 60 48 8B 01 48 8D 3D F8 F2 78 05 4C 8D 44 24 60",
+      "anchor": 10,
+      "expect": "89 44 24 60 48 8B 01 48 8D 3D F8 F2 78 05 4C 8D 44 24 60",
+      "match": "0x9fa338"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialAux1",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 8E 20 0E 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "match": "0x9fa35b"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialAux2",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 8E 28 0E 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "match": "0x9fa37a"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialAux3",
+      "evidence": "local capture 20261128-000541, native engine switch setup",
+      "section": ".arch",
+      "pattern": "48 8B 8E 30 0E 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "match": "0x9fa399"
+    },
+    {
+      "id": "site_Local_EgoAudio_StockSwitchApplied",
+      "evidence": "local capture 20261128-000541 after the seventh stock switch call",
+      "section": ".arch",
+      "pattern": "4C 8D 44 24 60 48 89 FA FF 50 50 83 7E 6C 00 75 0C 0F B6 56 6A 48 89 F1 E8 D6 E9 FF FF",
+      "anchor": 11,
+      "expect": "83 7E 6C 00 75 0C 0F B6 56 6A 48 89 F1 E8 D6 E9 FF FF",
+      "match": "0x9fa3ad"
+    }
+  ]
 }

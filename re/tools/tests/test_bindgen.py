@@ -600,7 +600,7 @@ class RepoData(unittest.TestCase):
     def test_every_set_has_a_pattern_for_every_binding(self):
         for name, ov in self.overlays.items():
             doc = bindgen.build_set(ov, self.bindings, name == self.kb_name)
-            self.assertEqual(len(doc['bindings']), len(self.bindings))
+            self.assertEqual(len(doc['bindings']), len(self.bindings) + len(ov.get('extra_sites', [])))
             for e in doc['bindings']:
                 self.assertTrue(e['pattern'], f'{name}: {e["id"]}')
                 self.assertTrue(e['section'].startswith('.'), f'{name}: {e["id"]}')
@@ -626,7 +626,19 @@ class RepoData(unittest.TestCase):
                 self.assertNotIn('rva', e)
                 own = e['id'] in made and ov['build']['sha256'].startswith(made[e['id']]['build'])
                 hint = 'match' in hinted.get(e.get('alias', e['id']), {})
-                self.assertEqual('match' in e, hint or own, e['id'])
+                extra = e['id'] in {site['id'] for site in ov.get('extra_sites', []) if 'match' in site}
+                self.assertEqual('match' in e, hint or own or extra, e['id'])
+
+    def test_player_engine_sites_are_experimental_and_build_scoped(self):
+        prefix = 'site_Local_EgoAudio_'
+        for name, ov in self.overlays.items():
+            doc = bindgen.build_set(ov, self.bindings, name == self.kb_name)
+            sites = [entry for entry in doc['bindings'] if entry['id'].startswith(prefix)]
+            self.assertEqual(len(sites), 8 if name in ('ea-1-0-145', 'steam-26566308') else 0, name)
+            for entry in sites:
+                self.assertEqual(entry['kind'], 'site')
+                self.assertEqual(entry['status'], 'experimental')
+                self.assertEqual(entry['build'], ov['build']['sha256'])
 
     def test_f2_revamp_bindings(self):
         by_id = {b['id']: b for b in self.bindings}

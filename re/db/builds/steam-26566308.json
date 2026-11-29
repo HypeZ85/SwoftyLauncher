@@ -11762,5 +11762,71 @@
    "match": "0x2db943b"
   }
  },
- "unresolvable": {}
+ "unresolvable": {},
+  "extra_sites": [
+    {
+      "id": "site_Local_EgoAudio_InitialEngine",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 8E C0 05 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 48 8D 3D ?? ?? ?? ?? 4C 8D 44 24 60",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialExhaust",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 8E 90 09 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialCabin",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 8E 60 0D 00 00 48 85 C9 74 1C 8B 86 58 10 00 00 89 44 24 60 48 8B 01 48 8D 15 ?? ?? ?? ?? 4C 8D 44 24 60",
+      "anchor": 18,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialGearbox",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 4E 50 8B 86 58 10 00 00 89 44 24 60 48 8B 01 48 8D 3D ?? ?? ?? ?? 4C 8D 44 24 60",
+      "anchor": 10,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialAux1",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 8E 20 0E 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialAux2",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 8E 28 0E 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_InitialAux3",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "48 8B 8E 30 0E 00 00 8B 86 58 10 00 00 89 44 24 60 48 8B 01 4C 8D 44 24 60 48 89 FA",
+      "anchor": 13,
+      "expect": "89 44 24 60 48 8B 01"
+    },
+    {
+      "id": "site_Local_EgoAudio_StockSwitchApplied",
+      "evidence": "Experimental Steam scan based on verified EA instruction layout",
+      "section": ".tls$",
+      "pattern": "4C 8D 44 24 60 48 89 FA FF 50 50 83 7E 6C 00 75 0C 0F B6 56 6A 48 89 F1 E8",
+      "anchor": 11,
+      "expect": "83 7E 6C 00 75 0C 0F B6 56 6A 48 89 F1"
+    }
+  ]
 }
