@@ -342,6 +342,7 @@ inline constexpr address<"Game_CameraCollection_FindByName"> Game_CameraCollecti
 inline constexpr address<"Game_CameraCollection_FindByUid"> Game_CameraCollection_FindByUid{}; // L2 experimental
 using Game_CameraHelicopter_Reset_t = void(void *self);
 inline constexpr fn<"Game_CameraHelicopter_Reset", Game_CameraHelicopter_Reset_t> Game_CameraHelicopter_Reset{}; // L2 experimental
+inline constexpr address<"Game_Camera_SetForViewport"> Game_Camera_SetForViewport{}; // L2 experimental
 inline constexpr address<"Game_CarCustomisation_ApplyAllCustomisation"> Game_CarCustomisation_ApplyAllCustomisation{}; // L2 experimental
 inline constexpr address<"Game_CarCustomisation_ApplyDriverNumbers"> Game_CarCustomisation_ApplyDriverNumbers{}; // L2 experimental
 inline constexpr address<"Game_CarCustomisation_ApplyLiveryPreview"> Game_CarCustomisation_ApplyLiveryPreview{}; // L2 experimental

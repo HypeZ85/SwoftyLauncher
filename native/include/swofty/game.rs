@@ -9214,6 +9214,11 @@ pub mod bindings {
         kind: "func",
         status: Status::Experimental,
     };
+    pub const Game_Camera_SetForViewport: Binding = Binding {
+        id: "Game_Camera_SetForViewport",
+        kind: "func",
+        status: Status::Experimental,
+    };
     pub const Game_CarCustomisation_ApplyAllCustomisation: Binding = Binding {
         id: "Game_CarCustomisation_ApplyAllCustomisation",
         kind: "func",
