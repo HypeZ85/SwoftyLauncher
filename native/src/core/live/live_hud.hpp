@@ -56,11 +56,11 @@ private:
 
 namespace fv = frontend::view;
 static_assert(fv::UNKNOWN == SWOFTY_LIVE_CAMERA_UNKNOWN && fv::COCKPIT == SWOFTY_LIVE_CAMERA_COCKPIT &&
-              fv::TCAM == SWOFTY_LIVE_CAMERA_TCAM && fv::TCAM_OFFSET == SWOFTY_LIVE_CAMERA_TCAM_OFFSET &&
-              fv::CHASE_NEAR == SWOFTY_LIVE_CAMERA_CHASE_NEAR && fv::CHASE_FAR == SWOFTY_LIVE_CAMERA_CHASE_FAR &&
-              fv::OTHER == SWOFTY_LIVE_CAMERA_OTHER && fv::TRACKSIDE == SWOFTY_LIVE_CAMERA_TRACKSIDE &&
-              fv::REVERSE_POD == SWOFTY_LIVE_CAMERA_REVERSE_POD && fv::NOSE == SWOFTY_LIVE_CAMERA_NOSE &&
-              fv::NOSE_ALT == SWOFTY_LIVE_CAMERA_NOSE_ALT && fv::WING == SWOFTY_LIVE_CAMERA_WING,
+                  fv::TCAM == SWOFTY_LIVE_CAMERA_TCAM && fv::TCAM_OFFSET == SWOFTY_LIVE_CAMERA_TCAM_OFFSET &&
+                  fv::CHASE_NEAR == SWOFTY_LIVE_CAMERA_CHASE_NEAR && fv::CHASE_FAR == SWOFTY_LIVE_CAMERA_CHASE_FAR &&
+                  fv::OTHER == SWOFTY_LIVE_CAMERA_OTHER && fv::TRACKSIDE == SWOFTY_LIVE_CAMERA_TRACKSIDE &&
+                  fv::REVERSE_POD == SWOFTY_LIVE_CAMERA_REVERSE_POD && fv::NOSE == SWOFTY_LIVE_CAMERA_NOSE &&
+                  fv::NOSE_ALT == SWOFTY_LIVE_CAMERA_NOSE_ALT && fv::WING == SWOFTY_LIVE_CAMERA_WING,
               "SWOFTY_LIVE_CAMERA_* are the view state's kinds");
 
 // The camera the game shows, from the view state: the bit is set while the state is valid and names a camera.
